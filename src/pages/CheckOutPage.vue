@@ -89,8 +89,8 @@
     <div v-else class="check-out-result">
       <div class="success-card">
         <div class="success-header">
-          <div class="success-icon">🎉</div>
-          <h3>考试完成</h3>
+          <div class="success-icon">{{ checkOutResult.score === 0 ? '⚠️' : '🎉' }}</div>
+          <h3>{{ checkOutResult.score === 0 ? '考试结束' : '考试完成' }}</h3>
         </div>
         
         <div class="result-info">
@@ -109,9 +109,9 @@
                 </span>
                 <span class="value">{{ account }}</span>
               </div>
-              <div class="result-item score">
+              <div class="result-item score" :class="{ 'zero-score': checkOutResult.score === 0 }">
                 <span class="label">
-                  <span class="icon">🏆</span> 考试成绩
+                  <span class="icon">{{ checkOutResult.score === 0 ? '⚠️' : '🏆' }}</span> 考试成绩
                 </span>
                 <span class="value">{{ checkOutResult.score }} 分</span>
               </div>
@@ -124,13 +124,19 @@
             </div>
           </div>
           
-          <div class="achievement-badge">
+          <div v-if="checkOutResult.score === 0" class="warning-badge">
+            <div class="badge-icon">⚠️</div>
+            <p>您的成绩为0分，请检查您的考试情况</p>
+          </div>
+          <div v-else class="achievement-badge">
             <div class="badge-icon">🏅</div>
             <p>成功完成考试！</p>
           </div>
         </div>
         
-        <p class="congrats-message">恭喜您完成本次OJ机试！</p>
+        <p class="result-message" :class="{ 'warning-message': checkOutResult.score === 0 }">
+          {{ checkOutResult.score === 0 ? '请检查您的考试答题情况，如有疑问请联系监考老师。' : '恭喜您完成本次OJ机试！' }}
+        </p>
         
         <div class="next-actions">
           <button @click="resetExam" class="btn btn-primary">
@@ -157,13 +163,7 @@ const checkOutResult = ref<{
   score: number
 } | null>(null)
 
-onMounted(() => {
-  // 从localStorage获取账号信息
-  const savedAccount = localStorage.getItem('examAccount')
-  if (savedAccount) {
-    account.value = savedAccount
-  }
-})
+// 移除自动从localStorage获取账号的逻辑，确保用户必须手动输入考试账号
 
 const useManualAccount = () => {
   if (manualAccount.value) {
@@ -701,6 +701,18 @@ const resetExam = () => {
   margin-bottom: 25px;
 }
 
+.warning-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background-color: #fff5f5;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #f44336;
+  margin-bottom: 25px;
+}
+
 .badge-icon {
   font-size: 32px;
 }
@@ -712,14 +724,33 @@ const resetExam = () => {
   font-weight: 500;
 }
 
-/* 祝贺消息 */
-.congrats-message {
-  font-size: 22px;
-  color: #666;
-  margin: 0 0 30px 0;
-  font-style: italic;
-  line-height: 1.6;
+.warning-badge p {
+  margin: 0;
+  font-size: 18px;
+  color: #c62828;
+  font-weight: 500;
+}
+
+.result-message {
   text-align: center;
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.result-message.warning-message {
+  color: #c62828;
+  font-weight: 500;
+}
+
+.zero-score {
+  border-left: 4px solid #f44336 !important;
+  background-color: #fff5f5 !important;
+}
+
+.zero-score .value {
+  color: #c62828 !important;
 }
 
 /* 后续操作 */
