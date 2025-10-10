@@ -1,58 +1,144 @@
 <template>
   <div class="check-out-page">
-    <h2>考生签退</h2>
+    <div class="page-header">
+      <h2>考生签退</h2>
+      <div class="header-icon">📝</div>
+    </div>
     
     <div v-if="!checkOutResult" class="check-out-form">
-      <div v-if="!account" class="no-account">
-        <p>请输入您的考试账号进行签退</p>
-        <div class="form-group">
-          <label for="accountInput">考试账号</label>
-          <input
-            id="accountInput"
-            v-model="manualAccount"
-            type="text"
-            placeholder="请输入考试账号"
-            class="form-input"
-          />
+      <div class="form-card">
+        <div class="card-header">
+          <h3>签退确认</h3>
+          <div class="step-indicator">
+            <div class="step completed">1. 身份验证</div>
+            <div class="step completed">2. 考试</div>
+            <div class="step active">3. 签退</div>
+          </div>
         </div>
-        <button @click="useManualAccount()" class="btn btn-primary" :disabled="!manualAccount">
-          确认使用此账号
-        </button>
-      </div>
-      <div v-else class="account-confirm">
-        <p><strong>当前账号：</strong>{{ account }}</p>
-        <p>确认已完成所有题目并准备提交？</p>
-        <div class="btn-group">
-          <button @click="checkOut" class="btn btn-primary" :disabled="loading">
-            {{ loading ? '签退中...' : '确认签退' }}
+        
+        <div v-if="!account" class="no-account">
+          <div class="info-tip">
+            <div class="tip-icon">💡</div>
+            <p>请输入您的考试账号进行签退操作</p>
+          </div>
+          <div class="form-group">
+            <label for="accountInput">
+              <span class="icon">🆔</span> 考试账号
+            </label>
+            <input
+              id="accountInput"
+              v-model="manualAccount"
+              type="text"
+              placeholder="请输入考试账号"
+              class="form-input"
+            />
+            <div class="input-decoration"></div>
+          </div>
+          <button @click="useManualAccount()" class="btn btn-primary" :disabled="!manualAccount">
+            <span class="btn-icon">✓</span>
+            确认使用此账号
           </button>
-          <button @click="resetExam" class="btn btn-secondary">
-            取消
-          </button>
+        </div>
+        
+        <div v-else class="account-confirm">
+          <div class="warning-badge">⚠️ 重要提示</div>
+          <div class="account-details">
+            <div class="detail-item">
+              <span class="detail-label">
+                <span class="icon">👤</span> 考试账号
+              </span>
+              <span class="detail-value">{{ account }}</span>
+            </div>
+          </div>
+          
+          <div class="confirmation-steps">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <p>请确保已完成所有题目</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <p>检查代码是否已全部提交</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <p>确认准备结束本次考试</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="btn-group">
+            <button @click="checkOut" class="btn btn-primary" :disabled="loading">
+              <span class="btn-icon">{{ loading ? '⏳' : '📤' }}</span>
+              {{ loading ? '签退中...' : '确认签退' }}
+            </button>
+            <button @click="resetExam" class="btn btn-secondary">
+              <span class="btn-icon">↩️</span>
+              取消
+            </button>
+          </div>
         </div>
       </div>
     </div>
     
     <div v-else class="check-out-result">
-      <h3>考试完成</h3>
-      <div class="result-info">
-        <div class="result-item">
-          <span class="label">学号：</span>
-          <span class="value">{{ checkOutResult.studentId }}</span>
+      <div class="success-card">
+        <div class="success-header">
+          <div class="success-icon">🎉</div>
+          <h3>考试完成</h3>
         </div>
-        <div class="result-item">
-          <span class="label">账号：</span>
-          <span class="value">{{ account }}</span>
+        
+        <div class="result-info">
+          <div class="info-section">
+            <h4>考试信息</h4>
+            <div class="result-grid">
+              <div class="result-item">
+                <span class="label">
+                  <span class="icon">🆔</span> 学号
+                </span>
+                <span class="value">{{ checkOutResult.studentId }}</span>
+              </div>
+              <div class="result-item">
+                <span class="label">
+                  <span class="icon">👤</span> 账号
+                </span>
+                <span class="value">{{ account }}</span>
+              </div>
+              <div class="result-item score">
+                <span class="label">
+                  <span class="icon">🏆</span> 考试成绩
+                </span>
+                <span class="value">{{ checkOutResult.score }} 分</span>
+              </div>
+              <div class="result-item">
+                <span class="label">
+                  <span class="icon">✅</span> 考试状态
+                </span>
+                <span class="value status-completed">已完成</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="achievement-badge">
+            <div class="badge-icon">🏅</div>
+            <p>成功完成考试！</p>
+          </div>
         </div>
-        <div class="result-item score">
-          <span class="label">考试成绩：</span>
-          <span class="value">{{ checkOutResult.score }} 分</span>
+        
+        <p class="congrats-message">恭喜您完成本次OJ机试！</p>
+        
+        <div class="next-actions">
+          <button @click="resetExam" class="btn btn-primary">
+            <span class="btn-icon">🏠</span>
+            返回首页
+          </button>
         </div>
       </div>
-      <p class="congrats-message">恭喜您完成考试！</p>
-      <button @click="resetExam" class="btn btn-primary">
-        返回首页
-      </button>
     </div>
   </div>
 </template>
@@ -210,82 +296,277 @@ const resetExam = () => {
 
 <style scoped>
 .check-out-page {
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 20px;
+  max-width: 600px;
+  min-height: 600px;
+  margin: 40px auto;
+  padding: 40px 30px;
   background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
 }
 
-.check-out-page h2 {
-  margin-bottom: 20px;
+/* 页面标题区域 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.page-header h2 {
+  margin: 0;
   color: #333;
-  text-align: center;
+  font-size: 28px;
 }
 
-.check-out-form {
-  text-align: center;
+.header-icon {
+  font-size: 32px;
+}
+
+/* 表单卡片 */
+.form-card {
+  background-color: white;
+  border-radius: 12px;
+  border: 2px solid #e9ecef;
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+
+.form-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* 卡片头部 */
+.card-header {
+  background-color: #f8f9fa;
+  padding: 25px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.card-header h3 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 22px;
+}
+
+/* 步骤指示器 */
+.step-indicator {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.step {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.step.completed {
+  background-color: #e6f4ea;
+  color: #28a745;
+}
+
+.step.active {
+  background-color: #4a6cf7;
+  color: white;
+}
+
+/* 提示信息 */
+.info-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #f0f7ff;
   padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #4a6cf7;
+  margin-bottom: 30px;
 }
 
-.no-account {
-  color: #666;
-  text-align: left;
+.tip-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.info-tip p {
+  margin: 0;
+  color: #555;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* 警告徽章 */
+.warning-badge {
+  background-color: #fff3cd;
+  color: #856404;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* 账号详情 */
+.account-details {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #555;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 确认步骤 */
+.confirmation-steps {
+  margin-bottom: 30px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 15px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.step-item:last-child {
+  margin-bottom: 0;
+}
+
+.step-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #4a6cf7;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.step-content p {
+  margin: 0;
+  color: #555;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* 表单样式 */
+.no-account,
+.account-confirm {
+  padding: 30px;
 }
 
 .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 25px;
+  position: relative;
 }
 
 .form-group label {
-  display: block;
-  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
   font-weight: 500;
   color: #555;
+  font-size: 18px;
+}
+
+.icon {
+  font-size: 18px;
 }
 
 .form-input {
   width: 100%;
-  padding: 10px;
+  padding: 14px 16px;
   border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 16px;
-  transition: border-color 0.3s;
+  border-radius: 8px;
+  font-size: 18px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  background-color: #fafafa;
 }
 
 .form-input:focus {
   outline: none;
   border-color: #4a6cf7;
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+  background-color: white;
 }
 
-.account-confirm {
-  text-align: left;
+.input-decoration {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #4a6cf7, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
 }
 
-.account-confirm p {
-  margin-bottom: 15px;
-  color: #555;
+.form-input:focus + .input-decoration {
+  opacity: 1;
 }
 
-.btn-group {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-
+/* 按钮样式 */
 .btn {
-  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
   border: none;
-  border-radius: 4px;
-  font-size: 16px;
+  border-radius: 8px;
+  font-size: 18px;
   cursor: pointer;
   transition: all 0.3s;
+  font-weight: 500;
 }
 
 .btn:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
 }
 
 .btn-primary {
@@ -296,6 +577,8 @@ const resetExam = () => {
 
 .btn-primary:hover:not(:disabled) {
   background-color: #3a5ce7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(74, 108, 247, 0.3);
 }
 
 .btn-secondary {
@@ -306,58 +589,145 @@ const resetExam = () => {
 
 .btn-secondary:hover {
   background-color: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(108, 117, 125, 0.3);
 }
 
-.check-out-result {
-  padding: 20px;
+/* 成功卡片 */
+.success-card {
+  background-color: white;
+  border-radius: 12px;
+  border: 2px solid #e6f4ea;
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+
+.success-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* 成功头部 */
+.success-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 25px 20px;
+  background-color: #e6f4ea;
   text-align: center;
 }
 
-.check-out-result h3 {
-  color: #28a745;
-  margin-bottom: 20px;
+.success-icon {
+  font-size: 64px;
+  margin-bottom: 15px;
 }
 
+.success-header h3 {
+  margin: 0;
+  color: #28a745;
+  font-size: 28px;
+}
+
+/* 结果信息 */
 .result-info {
-  background-color: #f8f9fa;
-  border-radius: 4px;
-  padding: 20px;
-  margin-bottom: 20px;
+  padding: 30px 25px;
+}
+
+.info-section {
+  margin-bottom: 30px;
+}
+
+.info-section h4 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 20px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
 .result-item {
-  margin-bottom: 15px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
 }
 
-.result-item:last-child {
-  margin-bottom: 0;
+.result-item.score {
+  border-left: 4px solid #28a745;
+  background-color: #e6f4ea;
+}
+
+.result-item .label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #555;
+  font-size: 16px;
+}
+
+.result-item .value {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
 }
 
 .result-item.score .value {
   color: #28a745;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: bold;
 }
 
-.label {
-  font-weight: 500;
-  color: #555;
-  min-width: 80px;
+.status-completed {
+  color: #28a745;
+  font-weight: 600;
 }
 
-.value {
-  flex: 1;
-  text-align: right;
-  color: #333;
+/* 成就徽章 */
+.achievement-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background-color: #fff8e6;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #ffc107;
+  margin-bottom: 25px;
 }
 
-.congrats-message {
+.badge-icon {
+  font-size: 32px;
+}
+
+.achievement-badge p {
+  margin: 0;
   font-size: 18px;
+  color: #856404;
+  font-weight: 500;
+}
+
+/* 祝贺消息 */
+.congrats-message {
+  font-size: 22px;
   color: #666;
-  margin-bottom: 20px;
+  margin: 0 0 30px 0;
   font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* 后续操作 */
+.next-actions {
+  padding: 0 25px 30px;
+}
+
+.next-actions .btn {
+  width: 100%;
 }
 </style>
