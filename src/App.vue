@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <header class="app-header">
+    <header class="app-header" v-if="route.path !== '/exam'">
       <div class="header-content">
         <div class="logo-container">
           <img src="/vite.svg" alt="OJ系统 logo" class="logo" />
@@ -39,12 +39,12 @@
         </nav>
       </div>
     </header>
-    <main class="app-main">
+    <main class="app-main" :class="{ 'no-header': route.path === '/exam' }">
       <router-view />
     </main>
-    <footer class="app-footer">
+    <footer class="app-footer" v-if="route.path !== '/exam'">
       <div class="footer-content">
-        <p>&copy; 2024 软件部OJ机试服务</p>
+        <p>&copy; 2025 软件部OJ机试服务</p>
         <div class="contact-info">
           <p>联系我们: support@example.com</p>
           <p>技术支持: lyr1cs</p>
@@ -56,9 +56,11 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
+import { useRoute } from 'vue-router';
 
 // 控制二维码显示状态
 const showQRCode = ref(false);
+const route = useRoute();
 
 // 添加时间戳以避免缓存问题
 const timestamp = computed(() => Date.now());
@@ -315,6 +317,14 @@ if (typeof window !== 'undefined') {
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
+}
+
+.app-main.no-header {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
 }
 
 .app-footer {

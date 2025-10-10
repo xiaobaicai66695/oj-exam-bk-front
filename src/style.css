@@ -103,11 +103,112 @@ th, td {
 }
 
 /* 响应式工具类 */
+/* 基础响应式容器 */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 平板和大屏手机 */
 @media (max-width: 768px) {
   .container {
     padding-left: 15px;
     padding-right: 15px;
   }
+  
+  /* 适配平板和大屏手机的字体大小 */
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.6rem; }
+  h3 { font-size: 1.4rem; }
+  body { font-size: 16px; }
+  
+  /* 适配表格在小屏幕上的显示 */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* 小屏手机 */
+@media (max-width: 480px) {
+  /* 小屏幕字体调整 */
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.3rem; }
+  h3 { font-size: 1.2rem; }
+  
+  /* 小屏幕容器调整 */
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  
+  /* 确保按钮在触摸设备上有足够的点击区域 */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+  }
+  
+  /* 确保输入框在触摸设备上易于使用 */
+  input, select, textarea {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  
+  /* 调整卡片等容器样式 */
+  .card, .form-card, .exam-page {
+    margin: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* 大屏手机和小平板 */
+@media (min-width: 481px) and (max-width: 767px) {
+  /* 中等屏幕字体调整 */
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.4rem; }
+  h3 { font-size: 1.2rem; }
+  
+  /* 卡片等容器样式 */
+  .card, .form-card, .exam-page {
+    margin: 15px;
+    padding: 20px;
+  }
+}
+
+/* 响应式布局工具类 */
+.flex-responsive {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+@media (max-width: 600px) {
+  .flex-responsive {
+    flex-direction: column;
+  }
+  
+  /* 确保flex子元素在移动设备上占满宽度 */
+  .flex-responsive > * {
+    width: 100%;
+  }
+}
+
+/* 触摸友好的交互元素 */
+.touch-friendly {
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.touch-friendly:active {
+  transform: scale(0.98);
+  transition: transform 0.1s;
 }
 
 /* 辅助类 */

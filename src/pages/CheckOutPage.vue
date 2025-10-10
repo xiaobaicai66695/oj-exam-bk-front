@@ -761,4 +761,97 @@ const resetExam = () => {
 .next-actions .btn {
   width: 100%;
 }
+
+/* 移动设备适配 */
+@media (max-width: 768px) {
+  .checkout-page {
+    padding: 20px 15px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .form-control {
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+  
+  .btn {
+    min-height: 44px;
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+  
+  .result-message {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkout-page {
+    padding: 15px 12px;
+    max-width: 100%;
+  }
+  
+  .checkout-form {
+    padding: 20px 15px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .form-label {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  
+  .form-control {
+    min-height: 44px;
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+  
+  /* 调整结果展示区域在移动设备上的样式 */
+  .result-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+  }
+  
+  .result-item .label {
+    font-size: 14px;
+  }
+  
+  .result-item.score .value {
+    font-size: 24px;
+  }
+  
+  /* 调整成就徽章和警告徽章 */
+  .achievement-badge,
+  .warning-badge {
+    padding: 15px;
+    margin-bottom: 20px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .badge-icon {
+    font-size: 28px;
+  }
+  
+  .achievement-badge p,
+  .warning-badge p {
+    font-size: 16px;
+    text-align: center;
+  }
+  
+  /* 调整后续操作区域 */
+  .next-actions {
+    padding: 0 15px 20px;
+  }
+}
 </style>

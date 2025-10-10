@@ -106,12 +106,13 @@ const goToCheckOut = () => {
 
 <style scoped>
 .exam-page {
-  max-width: 500px;
+  max-width: 800px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 40px 20px;
   background: white;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
 }
 
 .exam-page h2 {
@@ -131,7 +132,11 @@ const goToCheckOut = () => {
 }
 
 .exam-info {
-  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
 }
 
 .exam-info h3 {
@@ -226,5 +231,68 @@ const goToCheckOut = () => {
 
 .btn-secondary:hover {
   background-color: #5a6268;
+}
+
+/* 移动设备适配 */
+@media (max-width: 768px) {
+  .exam-page {
+    padding: 20px 15px;
+  }
+  
+  .exam-info {
+    padding: 20px 15px;
+    margin-bottom: 20px;
+  }
+  
+  .detail-item {
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .exam-page {
+    padding: 15px 12px;
+  }
+  
+  .exam-info {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+  }
+  
+  /* 调整账号信息在移动设备上的布局 */
+  .detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+  
+  .label {
+    min-width: auto;
+    width: 100%;
+    font-size: 14px;
+  }
+  
+  .value {
+    margin: 0;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px; /* 增大字体确保可读性 */
+  }
+  
+  .copy-btn {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    min-height: 44px;
+  }
+  
+  /* 确保按钮在移动设备上足够大 */
+  .btn {
+    min-height: 44px;
+    padding: 12px 20px;
+    font-size: 16px;
+  }
 }
 </style>
