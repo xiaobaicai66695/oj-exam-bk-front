@@ -150,9 +150,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import axios from 'axios'
+import api from '../api/api'
 
 const router = useRouter()
 const account = ref('')
@@ -198,7 +198,7 @@ const checkOut = async () => {
     }
     console.log('请求数据:', requestData)
     
-    const response = await axios.post('/api/check-out', requestData, config)
+    const response = await api.post('/check-out', requestData)
     
     console.log('签退请求响应状态:', response.status)
     console.log('签退请求响应头部:', response.headers)

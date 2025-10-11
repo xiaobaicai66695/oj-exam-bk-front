@@ -41,7 +41,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import axios from 'axios'
+import api from '../api/api'
 
 const router = useRouter()
 const route = useRoute()
@@ -66,11 +66,9 @@ onMounted(() => {
 
 const getExamInfo = async () => {
   try {
-    const response = await axios.get('/api/exam', {
-      params: {
-        token: token.value
-      }
-    })
+    // 添加token到请求头
+    api.defaults.headers.common['Authorization'] = `Bearer ${token.value}`
+    const response = await api.get('/exam')
     
     examInfo.value = {
       studentId: response.data.student_id,
